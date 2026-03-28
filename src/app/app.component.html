@@ -1,0 +1,304 @@
+<!-- view Child concept -->
+<div class="main-container">
+  <input
+    type="text"
+    name="firstname"
+    id="firstname"
+    placeholder="firstname...."
+    #firstname
+  />
+  <input
+    type="text"
+    name="middlename"
+    id="middlename"
+    placeholder="middlename...."
+    #middlename
+  />
+  <input
+    type="text"
+    name="lastname"
+    id="lastname"
+    placeholder="lastname...."
+    #lastname
+  />
+
+  <input
+    type="text"
+    name="fullname"
+    id="fullname"
+    placeholder="fullname...."
+    [value]="myFullName"
+    readonly
+  />
+
+  <button type="button" class="button" (click)="onViewChildClick()">
+    Click ViewChild
+  </button>
+</div>
+
+<hr />
+<hr />
+
+<!-- view children concept -->
+<div class="main-container">
+  <input
+    type="text"
+    name="firstname"
+    id="firstname"
+    placeholder="firstname...."
+    #myName
+  />
+  <input
+    type="text"
+    name="middlename"
+    id="middlename"
+    placeholder="middlename...."
+    #myName
+  />
+  <input
+    type="text"
+    name="lastname"
+    id="lastname"
+    placeholder="lastname...."
+    #myName
+  />
+
+  <input
+    type="text"
+    name="fullname"
+    id="fullname"
+    placeholder="fullname...."
+    [value]="myFullPersonName"
+    readonly
+  />
+
+  <button type="button" class="button" (click)="onViewChildrenClick()">
+    Click ViewChildren
+  </button>
+</div>
+
+<hr />
+<hr />
+
+<!-- [(ngModel)] and get myStudentName -->
+<div class="main-container">
+  <input
+    type="text"
+    name="firstname"
+    id="firstname"
+    placeholder="firstname...."
+    [(ngModel)]="myFirstName"
+  />
+  <input
+    type="text"
+    name="middlename"
+    id="middlename"
+    placeholder="middlename...."
+    [(ngModel)]="myMiddleName"
+  />
+  <input
+    type="text"
+    name="lastname"
+    id="lastname"
+    placeholder="lastname...."
+    [(ngModel)]="myLastName"
+  />
+
+  <input
+    type="text"
+    name="fullname"
+    id="fullname"
+    [value]="myStudentName"
+    readonly
+  />
+</div>
+
+<!-- or [(ngModelChange)] -->
+<hr />
+<div class="main-container">
+  <input
+    type="text"
+    name="firstname"
+    id="firstname"
+    placeholder="firstname...."
+    [(ngModel)]="passengerfirstname"
+    (ngModelChange)="updateFullName()"
+  />
+  <input
+    type="text"
+    name="middlename"
+    id="middlename"
+    placeholder="middlename...."
+    [(ngModel)]="passengermiddlename"
+    (ngModelChange)="updateFullName()"
+  />
+  <input
+    type="text"
+    name="lastname"
+    id="lastname"
+    placeholder="lastname...."
+    [(ngModel)]="passengerlastname"
+    (ngModelChange)="updateFullName()"
+  />
+
+  <input
+    type="text"
+    name="fullname"
+    id="fullname"
+    [value]="passengerFullName"
+    readonly
+  />
+</div>
+
+<!-- valueChanges -->
+<hr />
+<hr />
+<form [formGroup]="myReactiveForm">
+  <input
+    type="text"
+    name="firstname"
+    id="firstname"
+    placeholder="firstname...."
+    formControlName="firstname"
+  />
+  <input
+    type="text"
+    name="middlename"
+    id="middlename"
+    placeholder="middlename...."
+    formControlName="middlename"
+  />
+  <input
+    type="text"
+    name="lastname"
+    id="lastname"
+    placeholder="lastname...."
+    formControlName="lastname"
+  />
+  <input
+    type="text"
+    name="fullname"
+    id="fullname"
+    formControlName="fullname"
+    readonly
+  />
+  <button type="button" (click)="getFormControlsResult()">
+    Form controls Result
+  </button>
+</form>
+
+<hr>
+<hr>
+
+<!-- input Event -->
+<div class="main-container">
+  <input
+    type="text"
+    name="firstname"
+    id="firstname"
+    placeholder="firstname...."
+    (input)="onAllInput($event,'first')"
+  />
+  <input
+    type="text"
+    name="middlename"
+    id="middlename"
+    placeholder="middlename...."
+    (input)="onAllInput($event,'middle')"
+  />
+  <input
+    type="text"
+    name="lastname"
+    id="lastname"
+    placeholder="lastname...."
+    (input)="onAllInput($event,'last')"
+  />
+
+  <input
+    type="text"
+    name="fullname"
+    id="fullname"
+    placeholder="fullname...."
+    [value]="myGuideFullName"
+    readonly
+  />
+</div>
+
+<hr>
+<hr>
+
+<!-- keyup.enter event -->
+
+<div class="main-container">
+  <input
+    type="text"
+    name="firstname"
+    id="firstname"
+    placeholder="firstname...."
+    (keyup.enter)="onEnterAllInputResult($event,'first')"
+  />
+  <input
+    type="text"
+    name="middlename"
+    id="middlename"
+    placeholder="middlename...."
+    (keyup.enter)="onEnterAllInputResult($event,'middle')"
+  />
+  <input
+    type="text"
+    name="lastname"
+    id="lastname"
+    placeholder="lastname...."
+    (keyup.enter)="onEnterAllInputResult($event,'last')"
+  />
+
+  <input
+    type="text"
+    name="fullname"
+    id="fullname"
+    placeholder="fullname...."
+    [value]="myPatientfullname"
+    readonly
+  />
+</div>
+
+<hr>
+<hr>
+
+
+
+<!-- keydown.tab -->
+
+
+<div class="main-container">
+  <input
+    type="text"
+    name="firstname"
+    id="firstname"
+    placeholder="firstname...."
+    (keydown.tab)="onTabAllInputResult($event,'first')"
+  />
+  <input
+    type="text"
+    name="middlename"
+    id="middlename"
+    placeholder="middlename...."
+    (keydown.tab)="onTabAllInputResult($event,'middle')"
+  />
+  <input
+    type="text"
+    name="lastname"
+    id="lastname"
+    placeholder="lastname...."
+    (keydown.tab)="onTabAllInputResult($event,'last')"
+  />
+
+  <input
+    type="text"
+    name="fullname"
+    id="fullname"
+    placeholder="fullname...."
+    [value]="myUserFullName"
+    readonly
+  />
+</div>

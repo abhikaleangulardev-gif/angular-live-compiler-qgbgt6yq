@@ -1,0 +1,28 @@
+p {
+  font-family: Lato;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0 20px;
+}
+
+.button {
+  background-color: grey;
+  color:wheat;
+  border-radius: none;
+  cursor: pointer;
+}
+
+#fullname{
+  color:orange;
+}
+
+form{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0 20px;
+}
